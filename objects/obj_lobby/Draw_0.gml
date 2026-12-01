@@ -68,7 +68,7 @@ if layer_get_visible("Misc"){
 	var ty = 120;
 	var py2 = 600;
 
-	draw_text(tx, ty + 130,$"Máximo puntaje alcanzado{global.player_data.score}     Último puntaje: {global.player_data.lastScore}")
+	draw_text(tx, ty + 130,$"Máximo puntaje alcanzado: {global.player_data.score}     Último puntaje: {global.player_data.lastScore}")
 
 	if (abajo > 0) {
 		var panel_w = 540;

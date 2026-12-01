@@ -20,3 +20,5 @@ global.globalRanking = [
     { username: "Vortex",     score: 1930},
     { username: "Nova",       score: 1540}
 ];
+
+global.player_data = {score: 0, lastScore:0}

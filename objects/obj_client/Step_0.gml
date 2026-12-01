@@ -2,9 +2,9 @@
 if (client == 0) {
     if (!colyseus_is_ready()) exit;
 	//Correr de forma local ws
-    client = colyseus_client_create("ws://192.168.100.97:2567");
+    //client = colyseus_client_create("ws://192.168.100.97:2567");
 	//Correr desde el server en Azure
-	//client = colyseus_client_create("wss://game-server.bravecliff-735637dc.brazilsouth.azurecontainerapps.io");
+	client = colyseus_client_create("wss://game-server.bravecliff-735637dc.brazilsouth.azurecontainerapps.io");
     net_room = colyseus_client_join_or_create(client, room_get_name(room), {});
 }
 
@@ -117,14 +117,14 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 	
 	if (_type == "update_data"){
 		var manager = instance_find(obj_game_mannager,0)
-		manager.time = int64(30-_data.time)
+		manager.time = int64(120-_data.time)
 	}
 	
 	//Cuando se crea otro recurso dentro del juego
 	if (_type == "resource"){
 		var _manager = instance_find(obj_game_mannager,0)
 		for(var _i=0;_i<array_length(global.spawn_lst);_i++){
-			var _item = choose("boots","shield","potion","star","bomb","magnet","resource","big_resource")
+			var _item = choose("boots","shield","potion","star","bomb","resource","big_resource")
 			
 			var _factory = create_object(_item)
 			var _obj = instance_create_layer(global.spawn_lst[_i].x,global.spawn_lst[_i].y,"Instances",obj_item)
