@@ -21,6 +21,7 @@ star_cooldown = 0;     // para no aturdir al mismo rival en cada frame
 magnet_range  = 350;   // alcance del iman (px)
 
 client = instance_find(obj_client, 0);
+ctrl_obj = instance_find(obj_control, 0);
 
 base_vel = 3.5;
 boost_vel = 5.5; // Velocidad mientras duren las botas (ajusta a gusto)

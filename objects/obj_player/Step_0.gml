@@ -21,6 +21,15 @@ if (is_stunned()) {
 	// Dirección de entrada: -1, 0 o 1
 	positionX = keyboard_check(vk_right) - keyboard_check(vk_left);
 	positionY = keyboard_check(vk_down) - keyboard_check(vk_up);
+	
+	// Si el control físico está presionado, sobrescribe la dirección
+	var _ctrl = instance_find(obj_control, 0);
+	if (_ctrl != noone) {
+		if (_ctrl.control_right) positionX = 1;
+		if (_ctrl.control_left)  positionX = -1;
+		if (_ctrl.control_down)  positionY = 1;
+		if (_ctrl.control_up)    positionY = -1;
+	}
 
 	// Velocidad dinámica según si el boost de botas está activo
 	vel = get_move_speed();
