@@ -23,19 +23,8 @@
     {"name":"inst_73AB7869","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_2F8B534","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_4A4F07D5","path":"rooms/Room1/Room1.yy",},
-<<<<<<< Updated upstream
     {"name":"inst_12345652","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_34C9A159","path":"rooms/Room1/Room1.yy",},
-=======
-    {"name":"inst_23D9FC8","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_4094ECD5","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_4A9F1B88","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_1CA51FE1","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_3407C0F4","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_3A493406","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_2A4F8F57","path":"rooms/Room1/Room1.yy",},
-    {"name":"inst_7D1F1CCB","path":"rooms/Room1/Room1.yy",},
->>>>>>> Stashed changes
   ],
   "isDnd":false,
   "layers":[
