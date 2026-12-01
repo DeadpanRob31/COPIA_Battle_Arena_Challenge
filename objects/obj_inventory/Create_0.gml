@@ -1,11 +1,3 @@
-/*
-#macro item_type 0
-#macro item_sprite 1
-#macro item_amount 2
-#macro item_scale_x 3
-#macro item_scale_y 4
-*/
-
 randomize();
 item_pos = 0;
 item_pos_index = 0;

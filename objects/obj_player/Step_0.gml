@@ -39,10 +39,13 @@ if (positionX != 0 || positionY != 0) {
 //user_name = global.user.username;
 
 // Estrella: aturde al rival que toque (el rival decide si le afecta)
-if (current_time < star_until && current_time >= star_cooldown) {
-    var _rival = instance_place(x, y, obj_npc);
-    if (_rival != noone) {
-        star_cooldown = current_time + 1500;
-        client.send_effect(_rival.username, "star_stun");
+// Estrella: aturde al rival que toque y desactiva el efecto
+// Estrella: aturde al rival que toque mientras el efecto siga activo
+// Cuando se acaba el tiempo del efecto, avisa una sola vez al client
+if (star_active && current_time >= star_until) {
+    star_active = false;
+    star_until = 0;
+    if (client != noone) {
+        client.starend(global.user);
     }
 }

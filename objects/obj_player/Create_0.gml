@@ -56,6 +56,19 @@ place_mine = function() {
 	_b.mina_id         = string(global.user) + "_" + string(current_time);
 	_b.duracion_ms     = 5000;
 	_b.expirar_en      = current_time + _b.duracion_ms;
+	client.send_bomb(global.user,x,y)
+};
+
+star_active = false; // true mientras el efecto está corriendo
+// Activa la inmunidad por X milisegundos (ej. 5000 = 5 segundos)
+activate_immunity = function(_duration_ms = 5000) {
+    star_until = max(star_until, current_time + _duration_ms);
+    star_active = true;
+};
+
+// Indica si el jugador tiene inmunidad activa
+has_immunity = function() {
+    return (current_time < star_until);
 };
 
 #region

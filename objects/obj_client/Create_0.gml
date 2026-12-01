@@ -103,13 +103,6 @@ function globalRanking(_room){
 #endregion 
 
 #region misc
-/*Obtener datos del ranking
-function login(_username,_password){
-	if (colyseus_room_is_connected(net_room)) {
-		colyseus_send(net_room, "login", {username: _username, password: _password});
-	}
-}*/
-
 function get_player_data(_username){
 	colyseus_send(net_room,"get_stats" , {username: _username});
 }
@@ -146,6 +139,18 @@ function send_bomb(_username,_x,_y){
 		//show_debug_message("Me estoy moviendo")
 		colyseus_send(net_room, "bomb", {x: _x, y: _y,username: _username});
 	}
+}
+
+function star(_username){
+	if (colyseus_room_is_connected(net_room)) {
+		colyseus_send(net_room, "star", {username: _username});
+	}	
+}
+
+function starend(_username){
+	if (colyseus_room_is_connected(net_room)) {
+		colyseus_send(net_room, "starend", {username: _username});
+	}	
 }
 
 

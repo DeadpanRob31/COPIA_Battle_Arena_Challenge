@@ -8,18 +8,6 @@ if (global.next_item == -1) {
     global.next_item = -1;
 }
 
-/* Asigna el sprite correspondiente según el tipo de ítem que se haya definido
-switch (item) {
-    case item_botas:    sprite_index = spr_botas;    break;
-    case item_escudo:   sprite_index = spr_escudo;   break;
-    case item_estrella: sprite_index = spr_estrella; break;
-    case item_potion:   sprite_index = spr_pocion;   break;
-    case item_resource: sprite_index = spr_resource; break;
-}*/
-
-// Imprime en consola qué ítem se creó y el nombre de su sprite para depuración
-//show_debug_message("item = " + string(item) + " sprite = " + sprite_get_name(sprite_index));
-
 
 #region Re-factoring
 inventario = instance_find(obj_inventory,0)
@@ -38,26 +26,5 @@ function update_sprite(){
 		case item_resource: sprite_index = spr_resource; break;
 	}
 	
-	/*
-	if (itemA.type) {
-	    if (is_instanceof(itemA, obj_boots)) {
-	        sprite_index = spr_botas;
-	    } else if (is_instanceof(itemA, obj_shield)) {
-	        sprite_index = spr_escudo;
-	    } else if (is_instanceof(itemA, obj_star)) {
-	        sprite_index = spr_estrella;
-	    } else if (is_instanceof(itemA, obj_potion)) {
-	        sprite_index = spr_pocion;
-	    } else if (is_instanceof(itemA,obj_resource) and itemA.points == 10){
-	        sprite_index = spr_resource;
-	    }else if(is_instanceof(itemA,obj_resource) and itemA.points > 10){
-			sprite_index = spr_resource;
-			image_xscale = 2
-			image_yscale = 2
-		} else {
-			sprite_index = spr_suriken;
-		}
-	}
-	*/
 }
 #endregion

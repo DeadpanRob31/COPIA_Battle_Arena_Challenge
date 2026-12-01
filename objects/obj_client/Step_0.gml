@@ -147,6 +147,33 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 		_b.expirar_en      = current_time + _b.duracion_ms;
 	}
 	
+	if (_type == "user_star"){
+		if (_data.username != global.user){
+			var _npc = undefined
+			for (i=0;i<array_length(user_names);i++){
+				if (user_names[i].username==_data.username){
+					_npc = array_get(user_names,i)
+					i = array_length(user_names)
+				}
+			}
+			_npc.has_immunity_active = true
+		}
+	}
+	
+	if (_type == "user_endstar"){
+		if (_data.username != global.user){
+			var _npc = undefined
+			for (i=0;i<array_length(user_names);i++){
+				if (user_names[i].username==_data.username){
+					_npc = array_get(user_names,i)
+					i = array_length(user_names)
+				}
+			}
+			_npc.has_immunity_active = false
+		}
+	}
+	
+	
 	// Efecto que manda otro jugador (estrella, iman, bomba)
 	if (_type == "effect") {
 		var _e = is_string(_data) ? json_parse(_data) : _data;
