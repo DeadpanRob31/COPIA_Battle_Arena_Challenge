@@ -8,7 +8,7 @@ if _seg == 60{
 }
 
 
-draw_text(view_get_wport(view_camera[0])-10,10,$"{_min}:{_seg}")
+draw_text(view_get_wport(view_camera[0])-50,10,$"{_min}:{_seg}")
 if instance_exists(obj_player){
-	draw_text(view_get_wport(view_camera[0])-100,10,$"Score: {obj_player.points}")
+	draw_text(view_get_wport(view_camera[0])-150,10,$"Score: {obj_player.points}")
 }

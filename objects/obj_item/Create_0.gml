@@ -18,7 +18,7 @@ switch (item) {
 }*/
 
 // Imprime en consola qué ítem se creó y el nombre de su sprite para depuración
-show_debug_message("item = " + string(item) + " sprite = " + sprite_get_name(sprite_index));
+//show_debug_message("item = " + string(item) + " sprite = " + sprite_get_name(sprite_index));
 
 
 #region Re-factoring

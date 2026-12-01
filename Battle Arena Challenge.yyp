@@ -36,7 +36,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.1.0.27",
   },
   "name":"Battle Arena Challenge",
   "resources":[
@@ -138,9 +138,9 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"Room_login","path":"rooms/Room_login/Room_login.yy",},},
     {"roomId":{"name":"Room_mapa2","path":"rooms/Room_mapa2/Room_mapa2.yy",},},
     {"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
-    {"roomId":{"name":"Room_login","path":"rooms/Room_login/Room_login.yy",},},
     {"roomId":{"name":"Room_lobby","path":"rooms/Room_lobby/Room_lobby.yy",},},
     {"roomId":{"name":"Room_test_control","path":"rooms/Room_test_control/Room_test_control.yy",},},
     {"roomId":{"name":"Room_globalRanking","path":"rooms/Room_globalRanking/Room_globalRanking.yy",},},

@@ -93,7 +93,9 @@ function notify(_compID= undefined, _event="", _data={}){
 	if _event  == "change_username"{
 		//Comprobaciones
 		var _name = get_data("username")
-		client.change_username(_name)
+		if string_trim(_name) == ""{
+			client.change_username(_name)
+		}
 		return
 	}
 }

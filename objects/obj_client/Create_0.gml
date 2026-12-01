@@ -34,6 +34,31 @@ function create_object(_type){
     return factories[$ _type];
 }
 
+function crear_mensaje_last_scores(_lista_jugadores) {
+    var _updatedScores = [];
+
+    if (!is_array(_lista_jugadores)) {
+        return _updatedScores;
+    }
+
+    var _len = array_length(_lista_jugadores);
+    for (var i = 0; i < _len; i++) {
+        var _item = _lista_jugadores[i];
+
+        if (is_struct(_item) && variable_struct_exists(_item, "username") && variable_struct_exists(_item, "score")) {
+            array_push(_updatedScores, {
+                username: string(_item.username),
+                lastScore: real(_item.score)
+            });
+        }
+    }
+
+	show_debug_message(_updatedScores)
+    if (colyseus_room_is_connected(net_room)) {
+		colyseus_send(net_room, "update_scores",json_stringify(_updatedScores))
+	}
+}
+
 #region Funciones de Login y Sign-in:
 //Iniciar sesión
 function login(_username,_password){

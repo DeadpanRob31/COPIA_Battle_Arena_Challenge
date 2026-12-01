@@ -2,9 +2,9 @@
 if (client == 0) {
     if (!colyseus_is_ready()) exit;
 	//Correr de forma local ws
-    //client = colyseus_client_create("ws://192.168.100.97:2567");
+    client = colyseus_client_create("ws://192.168.100.97:2567");
 	//Correr desde el server en Azure
-	client = colyseus_client_create("wss://game-server.bravecliff-735637dc.brazilsouth.azurecontainerapps.io");
+	//client = colyseus_client_create("wss://game-server.bravecliff-735637dc.brazilsouth.azurecontainerapps.io");
     net_room = colyseus_client_join_or_create(client, room_get_name(room), {});
 }
 
@@ -16,7 +16,7 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 	if (_type=="seat"){
 		colyseus_room_leave(_room);
 		show_debug_message("¡La cola se completó! Saliendo de la queue...");
-		room_goto(Room1);
+		room_goto(Room_mapa2);
 		var _options = "{ \"username\": \""+global.user+"\"}";
 		net_room = colyseus_client_join_or_create(client, "Room1", _options)
 	}
@@ -65,6 +65,7 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 		show_debug_message("Ranking recibido: " + json_stringify(_parsed_data))
 		global.ranking = _parsed_data.ranking
 		show_debug_message(global.ranking)
+		crear_mensaje_last_scores(global.ranking)
 		colyseus_room_leave(_room);
 		room_goto(Room_ranking)
 	}
@@ -79,6 +80,7 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 			_npc.x = _data.x
 			_npc.y = _data.y
 		}
+		show_debug_message(user_names)
 	}
 	
 	//Define la posición de inicio del jugador al conectarse
@@ -94,7 +96,7 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 		if (_data.username != global.user){
 			var _npc = undefined
 			for (i=0;i<array_length(user_names);i++){
-				if (user_names[i]==_data.username){
+				if (user_names[i].username==_data.username){
 					_npc = array_get(user_names,i)
 					i = array_length(user_names)
 				}
@@ -114,15 +116,27 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 	
 	//Cuando se crea otro recurso dentro del juego
 	if (_type == "resource"){
-		//var _resource = instance_create_depth(_data.x,_data.y,1,obj_square)
-		//var _r = new resource(_data.id,_resource.id)
-		//array_push(global.resources,_r)
+		var _manager = instance_find(obj_game_mannager,0)
+		for(var _i=0;_i<array_length(global.spawn_lst);_i++){
+			var _item = choose("boots","shield","potion","star","bomb","magnet","resource","big_resource")
+			
+			var _factory = create_object(_item)
+			var _obj = instance_create_layer(global.spawn_lst[_i].x,global.spawn_lst[_i].y,"Instances",obj_item)
+			_obj.itemA = _factory.create_object();
+		}	
 	}
 	
 	//Elimina del juego actual un recurso
 	if (_type == "delete_resource"){
 		show_debug_message("Resource eliminado")
-		search(_data.id)
+		var _obj_count = instance_count;
+		for (i=0;i<_obj_count;i++){
+			var _obj_id = instance_id_get(i)
+			show_debug_message(_obj_id.object_index==obj_item)
+			if (_obj_id.object_index==obj_item){
+				instance_destroy(_obj_id)	
+			}
+		}
 	}
 	
 	// Efecto que manda otro jugador (estrella, iman, bomba)

@@ -1,4 +1,4 @@
-time = 30
+time = 300
 
 client = instance_find(obj_client,0)
 
