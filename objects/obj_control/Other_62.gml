@@ -1,4 +1,5 @@
 if (async_load[? "status"] == 0 && async_load[? "http_status"] == 200) {
+	global.control = true
     var _result = async_load[? "result"];
     show_debug_message(_result);
 

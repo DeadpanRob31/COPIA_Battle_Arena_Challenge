@@ -136,7 +136,7 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 	if (_type == "delete_resource"){
 		//show_debug_message("Resource eliminado")
 		var _obj_count = instance_count;
-		for (i=0;i<_obj_count;i++){
+		for (var i=0;i<_obj_count;i++){
 			var _obj_id = instance_id_get(i)
 			//show_debug_message(_obj_id.object_index==obj_item)
 			if (_obj_id.object_index==obj_item){

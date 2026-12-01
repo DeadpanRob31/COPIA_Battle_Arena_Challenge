@@ -5,6 +5,8 @@ function players(_username,_score) constructor{
 }
 
 
+
+
 global.user = ""
 global.ranking = []
 // ---------- Ranking (DATOS DE EJEMPLO, de mayor a menor) ----------
