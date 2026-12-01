@@ -1,3 +1,6 @@
+with (obj_button) {
+	if (action == "mapa") text = "Mapa: " + global.mapas_nombres[global.mapa_idx];
+}
 // ---------- Fondo con degradado ----------
 draw_rectangle_color(0, 0, room_width, room_height,
     make_color_rgb(18, 6, 36), make_color_rgb(18, 6, 36),

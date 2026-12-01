@@ -14,9 +14,14 @@
 #macro item_scale_x 5
 #macro item_scale_y 6
 global.next_item = -1;
+global.mapas_rooms   = [Room1, Room_mapa2];
+global.mapas_nombres = ["Mapa 1", "Mapa 2"];
+global.mapa_idx      = 0;     // mapa elegido (posicion en la lista)
+
 
 //Posición de los spawning points
 global.spawn_lst = []
+
 
 function define_spawns(){
 	for (var i = 0; i < instance_number(obj_spawn); i++){
