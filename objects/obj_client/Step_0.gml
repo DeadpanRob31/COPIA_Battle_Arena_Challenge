@@ -16,7 +16,13 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 	if (_type=="seat"){
 		colyseus_room_leave(_room);
 		show_debug_message("¡La cola se completó! Saliendo de la queue...");
-		room_goto(Room_mapa2);
+
+		var _idx = global.mapa_idx;
+		if (is_struct(_data) && variable_struct_exists(_data, "map")) {
+			_idx = clamp(_data.map, 0, array_length(global.mapas_rooms) - 1);
+		}
+
+		room_goto(global.mapas_rooms[_idx]);
 		var _options = "{ \"username\": \""+global.user+"\"}";
 		net_room = colyseus_client_join_or_create(client, "Room1", _options)
 	}

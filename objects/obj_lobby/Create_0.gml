@@ -74,6 +74,10 @@ function notify(_compID= undefined, _event="", _data={}){
 		client.globalRanking(Room_globalRanking)
 		return
 	}
+	if _event  == "mapa"{
+		global.mapa_idx = (global.mapa_idx + 1) mod array_length(global.mapas_rooms)
+		return
+	}
 	
 	if _event  == "see_stats"{
 		instance_activate_layer("Estadisicas")

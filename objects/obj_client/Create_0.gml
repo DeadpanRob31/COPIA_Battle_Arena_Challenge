@@ -86,9 +86,9 @@ function verification(_code,_gmail,_password){
 }
 
 function play(_room){
-	var _options = "{ \"username\": \""+global.user+"\"}";
+	var _options = "{ \"username\": \""+global.user+"\", \"map\": "+string(global.mapa_idx)+"}";
 	colyseus_room_leave(_room);
-	net_room = colyseus_client_join_or_create(client, "queue", _options);	
+	net_room = colyseus_client_join_or_create(client, "queue", _options);
 }
 
 function cerrar_sesion(_room){
