@@ -22,7 +22,7 @@ if (is_stunned()) {
 	positionX = keyboard_check(vk_right) - keyboard_check(vk_left);
 	positionY = keyboard_check(vk_down) - keyboard_check(vk_up);
 	
-	// Si el control físico está presionado, sobrescribe la dirección
+	// Si el control físico está presionado, se sobrescribe la dirección
 	var _ctrl = instance_find(obj_control, 0);
 	if (_ctrl != noone) {
 		if (_ctrl.control_right) positionX = 1;

@@ -76,6 +76,7 @@
     {"id":{"name":"Room_Lobby1","path":"rooms/Room_Lobby1/Room_Lobby1.yy",},},
     {"id":{"name":"Room_login","path":"rooms/Room_login/Room_login.yy",},},
     {"id":{"name":"Room_login2","path":"rooms/Room_login2/Room_login2.yy",},},
+    {"id":{"name":"Room_mapa1","path":"rooms/Room_mapa1/Room_mapa1.yy",},},
     {"id":{"name":"Room_mapa2","path":"rooms/Room_mapa2/Room_mapa2.yy",},},
     {"id":{"name":"Room_mapa3","path":"rooms/Room_mapa3/Room_mapa3.yy",},},
     {"id":{"name":"Room_ranking","path":"rooms/Room_ranking/Room_ranking.yy",},},
@@ -163,6 +164,7 @@
         {"roomId":{"name":"RoomB","path":"rooms/RoomB/RoomB.yy",},},
       ],"groupName":"misc",},
     {"roomId":{"name":"Room_ranking","path":"rooms/Room_ranking/Room_ranking.yy",},},
+    {"roomId":{"name":"Room_mapa1","path":"rooms/Room_mapa1/Room_mapa1.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
