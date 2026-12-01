@@ -141,6 +141,14 @@ function user_move(_username,_x,_y){
 	}
 }
 
+function send_bomb(_username,_x,_y){
+	if (colyseus_room_is_connected(net_room)) {
+		//show_debug_message("Me estoy moviendo")
+		colyseus_send(net_room, "bomb", {x: _x, y: _y,username: _username});
+	}
+}
+
+
 // Manda un efecto a otro jugador. target = nombre del jugador, o "all" para todos.
 function send_effect(_target, _effect, _value = 0, _x = 0, _y = 0, _mina = ""){
 	if (colyseus_room_is_connected(net_room)) {

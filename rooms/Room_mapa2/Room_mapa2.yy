@@ -23,6 +23,7 @@
     {"name":"inst_2751E741","path":"rooms/Room_mapa2/Room_mapa2.yy",},
     {"name":"inst_5654B33F","path":"rooms/Room_mapa2/Room_mapa2.yy",},
     {"name":"inst_1A3CE222","path":"rooms/Room_mapa2/Room_mapa2.yy",},
+    {"name":"inst_76D7B1F7","path":"rooms/Room_mapa2/Room_mapa2.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -44,6 +45,7 @@
         {"$GMRInstance":"v4","%Name":"inst_2751E741","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2751E741","objectId":{"name":"obj_spawn","path":"objects/obj_spawn/obj_spawn.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":960.0,"y":384.0,},
         {"$GMRInstance":"v4","%Name":"inst_5654B33F","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5654B33F","objectId":{"name":"obj_spawn","path":"objects/obj_spawn/obj_spawn.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1024.0,"y":384.0,},
         {"$GMRInstance":"v4","%Name":"inst_1A3CE222","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1A3CE222","objectId":{"name":"obj_game_mannager","path":"objects/obj_game_mannager/obj_game_mannager.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":32.0,"y":0.0,},
+        {"$GMRInstance":"v4","%Name":"inst_76D7B1F7","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_76D7B1F7","objectId":{"name":"obj_inventory","path":"objects/obj_inventory/obj_inventory.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":96.0,"y":96.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_back","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_back","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":32,"SerialiseWidth":55,"TileCompressedData":[
           -18,-2147483648,-13,0,-42,-2147483648,-13,0,-9,-2147483648,-12,0,-6,-2147483648,3,36,0,268435458,-4,
@@ -57,9 +59,9 @@
           -3,12,4,13,-2147483648,-2147483648,11,-11,12,6,13,0,0,11,56,61,-3,12,1,13,-24,-2147483648,10,11,12,12,
           61,12,12,13,-2147483648,-2147483648,11,-3,12,1,66,-7,12,4,13,0,0,11,-5,12,1,13,-24,-2147483648,1,22,
           -5,23,4,268435478,-2147483648,-2147483648,11,-11,12,4,13,0,0,22,-5,23,1,268435478,-33,-2147483648,1,
-          11,-3,12,-5,0,-2,66,2,12,13,-42,-2147483648,4,11,12,66,12,-5,0,-3,12,1,13,-42,-2147483648,1,11,-3,12,
-          -5,0,-3,12,1,13,-42,-2147483648,1,11,-3,12,-5,0,-3,12,1,13,-42,-2147483648,1,11,-3,12,-5,0,4,12,56,12,
-          13,-42,-2147483648,3,11,12,66,-3,12,1,69,-5,12,1,13,-33,-2147483648,1,268435458,-5,1,4,2,-2147483648,
+          11,-3,12,-6,62,3,66,12,13,-42,-2147483648,5,11,12,66,12,69,-4,12,4,62,12,12,13,-42,-2147483648,1,11,
+          -7,12,1,69,-3,12,1,13,-42,-2147483648,1,11,-3,12,1,57,-7,12,1,13,-42,-2147483648,1,11,-7,12,5,57,12,
+          56,12,13,-42,-2147483648,3,11,12,66,-3,12,1,69,-5,12,1,13,-33,-2147483648,1,268435458,-5,1,4,2,-2147483648,
           -2147483648,11,-11,12,4,13,0,0,268435458,-5,1,1,2,-24,-2147483648,1,11,-5,12,4,13,-2147483648,-2147483648,
           11,-11,12,5,13,0,0,11,71,-4,12,1,13,-24,-2147483648,3,11,12,66,-3,12,7,13,-2147483648,-2147483648,11,
           12,12,69,-6,12,6,61,12,13,0,0,11,-4,12,2,70,13,-24,-2147483648,1,22,-3,23,9,61,12,13,-2147483648,-2147483648,

@@ -22,19 +22,43 @@ magnet_range  = 350;   // alcance del iman (px)
 
 client = instance_find(obj_client, 0);
 
-// Mina terrestre (item bomba): la deja en el suelo y avisa a los rivales
-place_mine = function() {
-    var _mx = (bbox_left + bbox_right) / 2;
-    var _my = (bbox_top + bbox_bottom) / 2;
-    var _id = string(global.user) + "_" + string(current_time);
+base_vel = 3.5;
+boost_vel = 5.5; // Velocidad mientras duren las botas (ajusta a gusto)
+vel = base_vel;
 
-    var _m = instance_create_layer(_mx, _my, "Instances", obj_mina);
-    _m.propietario = global.user;
-    _m.mina_id = _id;
-
-    client.send_effect("all", "mine_placed", 0, _mx, _my, _id);
+// Helper para activar las botas por X milisegundos (ej. 5000 = 5 segundos)
+activate_boost = function(_duration_ms = 5000) {
+    boost_until = max(boost_until, current_time + _duration_ms);
 };
 
+// Devuelve la velocidad actual considerando si el boost está activo
+get_move_speed = function() {
+    if (current_time < boost_until) {
+        return boost_vel;
+    }
+    return base_vel;
+};
+
+// Activa el x2 de pocion por X milisegundos (ej. 8000 = 8 segundos)
+activate_potion = function(_duration_ms = 8000) {
+    double_until = max(double_until, current_time + _duration_ms);
+};
+
+// Devuelve true si el x2 de la pocion esta activo
+has_double_points = function() {
+    return (current_time < double_until);
+};
+
+// Mina terrestre (item bomba): la deja en el suelo y avisa a los rivales
+place_mine = function() {
+    var _b = instance_create_layer(x, y, "Instances", obj_mina);
+	_b.sender_username = global.user;
+	_b.mina_id         = string(global.user) + "_" + string(current_time);
+	_b.duracion_ms     = 5000;
+	_b.expirar_en      = current_time + _b.duracion_ms;
+};
+
+#region
 // Iman (item iman): roba el recurso del rival mas cercano
 use_magnet = function() {
     var _rival = instance_nearest(x, y, obj_npc);
@@ -81,3 +105,4 @@ apply_effect = function(_efecto, _desde, _datos) {
             break;
     }
 };
+#endregion

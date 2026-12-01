@@ -3,7 +3,12 @@ positionX = keyboard_check(vk_right) - keyboard_check(vk_left);
 positionY = keyboard_check(vk_down) - keyboard_check(vk_up);
 
 // Desplazamiento en píxeles por frame
-vel = 3.5
+// Dirección de entrada: -1, 0 o 1
+positionX = keyboard_check(vk_right) - keyboard_check(vk_left);
+positionY = keyboard_check(vk_down) - keyboard_check(vk_up);
+
+// Velocidad dinámica según si el boost de botas está activo
+vel = get_move_speed();
 tilemap = layer_tilemap_get_id("Tiles_Col");
 var _dx = vel * positionX * move_enabled;
 var _dy = vel * positionY * move_enabled;

@@ -139,6 +139,14 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 		}
 	}
 	
+	if (_type == "bomb_receive"){
+		var _b = instance_create_layer(_data.x, _data.y, "Instances", obj_mina);
+		_b.sender_username = _data.username;
+		_b.mina_id         = string(_data.username) + "_" + string(current_time);
+		_b.duracion_ms     = 5000;
+		_b.expirar_en      = current_time + _b.duracion_ms;
+	}
+	
 	// Efecto que manda otro jugador (estrella, iman, bomba)
 	if (_type == "effect") {
 		var _e = is_string(_data) ? json_parse(_data) : _data;
