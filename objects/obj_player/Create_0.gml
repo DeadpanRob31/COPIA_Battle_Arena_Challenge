@@ -64,6 +64,7 @@ star_active = false; // true mientras el efecto está corriendo
 activate_immunity = function(_duration_ms = 5000) {
     star_until = max(star_until, current_time + _duration_ms);
     star_active = true;
+	client.star(global.user)
 };
 
 // Indica si el jugador tiene inmunidad activa
@@ -83,39 +84,23 @@ use_magnet = function() {
     }
 };
 
-// Efectos que llegan de otros jugadores (los reenvia obj_client)
-apply_effect = function(_efecto, _desde, _datos) {
-    switch (_efecto) {
-
-        case "star_stun":
-            // El escudo protege; y si el que recibe tambien tiene estrella, no pasa nada
-            if (current_time < shield_until || current_time < star_until) break;
-            stun_until = max(stun_until, current_time + 3000);
-            break;
-
-        case "steal":
-            // El escudo protege. Si lleva un recurso, se lo quitan y se lo mandan al ladron
-            if (current_time < shield_until) break;
-            var _pts = obj_inventory.take_resource();
-            if (_pts > 0) client.send_effect(_desde, "give_resource", _pts);
-            break;
-
-        case "give_resource":
-            obj_inventory.receive_resource(_datos.value);
-            break;
-
-        case "mine_placed":
-            var _m = instance_create_layer(_datos.x, _datos.y, "Instances", obj_mina);
-            _m.propietario = _desde;
-            _m.mina_id = _datos.mina_id;
-            break;
-
-        case "mine_exploded":
-            var _id_mina = _datos.mina_id;
-            with (obj_mina) {
-                if (mina_id == _id_mina) instance_destroy();
-            }
-            break;
-    }
+// Aplica aturdimiento por X milisegundos
+activate_stun = function(_duration_ms = 3000) {
+    stun_until = max(stun_until, current_time + _duration_ms);
 };
-#endregion
+
+// Devuelve true mientras el jugador siga aturdido
+is_stunned = function() {
+    return (current_time < stun_until);
+};
+
+// Activa el escudo por X milisegundos (ej. 5000 = 5 segundos)
+activate_shield = function(_duration_ms = 5000) {
+    shield_until = max(shield_until, current_time + _duration_ms);
+    stun_until = 0; // Quita cualquier stun al activar el escudo
+};
+
+// Devuelve true mientras el escudo esté activo
+has_shield = function() {
+    return (current_time < shield_until);
+};

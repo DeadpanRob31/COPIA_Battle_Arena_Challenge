@@ -58,7 +58,7 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 		//var _item = instance_create_layer(global.spawn_lst[0].x,global.spawn_lst[0].y,"Instances",obj_item)
 		var _manager = instance_find(obj_game_mannager,0)
 		for(var _i=0;_i<array_length(global.spawn_lst);_i++){
-			var _item = choose("boots","shield","potion","star","bomb","magnet","resource","big_resource")
+			var _item = choose("boots","shield","potion","star","bomb","resource","big_resource")
 			
 			var _factory = create_object(_item)
 			var _obj = instance_create_layer(global.spawn_lst[_i].x,global.spawn_lst[_i].y,"Instances",obj_item)
@@ -68,9 +68,9 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 	
 	if (_type == "game_end") {
 		var _parsed_data = is_string(_data) ? json_parse(_data) : _data;
-		show_debug_message("Ranking recibido: " + json_stringify(_parsed_data))
+		//show_debug_message("Ranking recibido: " + json_stringify(_parsed_data))
 		global.ranking = _parsed_data.ranking
-		show_debug_message(global.ranking)
+		//show_debug_message(global.ranking)
 		crear_mensaje_last_scores(global.ranking)
 		colyseus_room_leave(_room);
 		room_goto(Room_ranking)
@@ -86,12 +86,12 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 			_npc.x = _data.x
 			_npc.y = _data.y
 		}
-		show_debug_message(user_names)
+		//show_debug_message(user_names)
 	}
 	
 	//Define la posición de inicio del jugador al conectarse
 	if (_type == "player_init_position"){
-		show_debug_message("Coordenadas enviadas");
+		//show_debug_message("Coordenadas enviadas");
 		var _player = instance_create_layer(100,100,"Instances",obj_player)
 		_player.x = _data.x
 		_player.y = _data.y
@@ -107,7 +107,7 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 					i = array_length(user_names)
 				}
 			}
-			show_debug_message(_npc)
+			//show_debug_message(_npc)
 			if _npc != undefined{
 				_npc.x = _data.x
 				_npc.y = _data.y
@@ -134,11 +134,11 @@ colyseus_on_message(net_room, method(id, function(_room, _type, _data) {
 	
 	//Elimina del juego actual un recurso
 	if (_type == "delete_resource"){
-		show_debug_message("Resource eliminado")
+		//show_debug_message("Resource eliminado")
 		var _obj_count = instance_count;
 		for (i=0;i<_obj_count;i++){
 			var _obj_id = instance_id_get(i)
-			show_debug_message(_obj_id.object_index==obj_item)
+			//show_debug_message(_obj_id.object_index==obj_item)
 			if (_obj_id.object_index==obj_item){
 				instance_destroy(_obj_id)	
 			}

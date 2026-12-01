@@ -96,6 +96,7 @@ function obj_star(_type, _score= 0) : IAction() constructor {
 	action = function() {
 		// Estrella: por 8 segundos, el rival que toques queda aturdido
         obj_player.star_until = current_time + 8000;
+		obj_player.activate_immunity()
         show_debug_message("Star");
     };
 }
